@@ -88,7 +88,7 @@
     "mcp/cherry-studio": "adapters/mcp/cherry-studio.json",
     "skill/claude-code": "skills/webtools/SKILL.md",
     "plugin/zcode": "adapters/plugin/zcode/plugin.json",
-    "instructions/agents-snippet": "adapters/instructions/AGENTS.snippet.md"
+    "instructions/optional-global-rules": "adapters/instructions/OPTIONAL-GLOBAL-RULES.md"
   },
   "installer": {
     "detect": "python install.py --detect --json",

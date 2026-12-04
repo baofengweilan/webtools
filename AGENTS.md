@@ -2,6 +2,10 @@
 
 你正在处理 **webtools** 仓库。当用户要求"安装 / 使用 / 适配这个项目"时，**不要询问客户端类型**，按本协议直接执行：
 
+> 文档分工（避免歧义）：本文件 = 仓库的安装 / 使用协议；`skills/webtools/SKILL.md` = 技能正文；
+> `adapters/instructions/OPTIONAL-GLOBAL-RULES.md` = 给**人类用户**手动追加到自己全局文档的可选片段，
+> **AI agent 不得自动写入**。
+
 1. **检测客户端**
    ```bash
    python install.py --detect --json
