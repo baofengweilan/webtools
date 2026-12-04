@@ -86,7 +86,7 @@
     "mcp/cursor": "adapters/mcp/cursor.json",
     "mcp/zcode": "adapters/mcp/zcode.json",
     "mcp/cherry-studio": "adapters/mcp/cherry-studio.json",
-    "skill/claude-code": "adapters/skill/claude-code/SKILL.md",
+    "skill/claude-code": "skills/webtools/SKILL.md",
     "plugin/zcode": "adapters/plugin/zcode/plugin.json",
     "instructions/agents-snippet": "adapters/instructions/AGENTS.snippet.md"
   },

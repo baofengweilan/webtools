@@ -122,6 +122,7 @@ src/webtools/
 ├─ mcp_server.py    # MCP stdio server
 ├─ cli.py           # webtools command line
 └─ doctor.py        # environment self-check
+skills/webtools/    # agent skill (decision table + rules); also packaged in the wheel
 adapters/           # per-client config templates
 install.py          # client detection & config writer
 ```
@@ -243,6 +244,7 @@ src/webtools/
 ├─ mcp_server.py    # MCP stdio 服务器
 ├─ cli.py           # webtools 命令行
 └─ doctor.py        # 环境自检
+skills/webtools/    # Agent 技能（决策表 + 规则），同时打进 wheel
 adapters/           # 各客户端配置模板
 install.py          # 客户端探测与配置写入
 ```
