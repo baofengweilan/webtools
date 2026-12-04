@@ -47,6 +47,18 @@ def _cmd_fetch(args):
     return 0
 
 
+def _cmd_recon(args):
+    from .recon import recon, print_human
+    extra = [p.strip() for p in (args.paths or "").split(",") if p.strip()]
+    result = recon(args.target, relay=args.relay, max_probes=args.max,
+                   extra_paths=extra)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+    else:
+        print_human(result)
+    return 0
+
+
 def _cmd_status(args):
     from .search import quota_state
     from .research import _load_state
@@ -133,6 +145,17 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     p.add_argument("--no-cache", action="store_true")
     p.set_defaults(func=_cmd_fetch)
+
+    p = sub.add_parser("recon", help="find unlisted / noindex pages on a site")
+    p.add_argument("target", help="domain or URL")
+    p.add_argument("--relay", action="store_true",
+                   help="route through Firecrawl when direct is blocked")
+    p.add_argument("--max", type=int, default=60,
+                   help="max paths probed, default 60")
+    p.add_argument("--paths", default="",
+                   help="extra comma-separated paths, probed first")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=_cmd_recon)
 
     p = sub.add_parser("status", help="quota ledger + channel health")
     p.set_defaults(func=_cmd_status)

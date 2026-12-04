@@ -1,6 +1,6 @@
 {
   "name": "webtools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free-quota web search & fetch toolkit for AI agents (MCP + CLI), tuned for poisoned-DNS / GFW networks",
   "entrypoints": {
     "mcp": {
@@ -42,6 +42,16 @@
         "browser": "bool, force Camoufox"
       },
       "notes": "tier chain: API -> curl_cffi -> Camoufox -> Firecrawl (last resort)"
+    },
+    {
+      "name": "web_recon",
+      "params": {
+        "url": "string (required)",
+        "relay": "bool, route through Firecrawl when direct is blocked",
+        "max": "int, max paths probed, default 60",
+        "paths": "string, extra comma-separated paths probed first"
+      },
+      "notes": "sitemap recursion + RSC/Next route extraction + status-code path probing + raw-head noindex flags"
     },
     {
       "name": "channel_status",

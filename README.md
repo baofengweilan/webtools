@@ -24,6 +24,9 @@ One core, three shells: **MCP server** (recommended), **CLI**, and **skill docs*
   **Camoufox real browser** (passes Cloudflare) → Firecrawl relay (last resort only)
 - **Mod-site search**: Nexus (browser through CF) / mod.io / GitHub — domain-scoped,
   no relay engines
+- **Site recon**: find pages a site does not advertise — sitemap recursion + route
+  extraction from RSC/Next payloads + path probing + raw-head meta; flags `noindex`
+  pages (e.g. campaign/credits pages invisible to every search index)
 - **Quota ledger**: per-month usage tracking; tavily exhausted → auto-switch to firecrawl;
   resets on the 1st of each month
 - **Channel health**: transient failures don't kill a channel; quarantined after 3 strikes
@@ -75,6 +78,7 @@ python -m camoufox fetch
 | `web_search(query, limit?, all?, reddit?, sites?)` | Multi-source search (`sites` = mod-site scoped) |
 | `web_research(query, top?, limit?, reddit?)` | Search + fetch top pages, return digest |
 | `web_fetch(url, browser?)` | Tiered page fetch |
+| `web_recon(url, relay?, max?, paths?)` | Site recon: find unlisted / `noindex` pages (campaign, credits, invite) |
 | `channel_status()` | Provider health ledger |
 | `quota_status()` | Monthly quota ledger |
 
@@ -85,6 +89,7 @@ webtools search "query" --limit 5
 webtools search "skyui" --sites nexus:skyrimspecialedition
 webtools research "question" --top 4
 webtools fetch "<url>" [--browser] [--no-cache]
+webtools recon agentrun.ai --max 40          # find unlisted / noindex pages
 webtools visit "<url>" [--act click --text "Sign in"]
 webtools status
 webtools doctor --json
@@ -109,6 +114,7 @@ src/webtools/
 ├─ search.py        # multi-source search + quota ledger + mod-site search
 ├─ fetch.py         # tiered fetching (tier 0..3)
 ├─ research.py      # health ledger + search-then-fetch digest
+├─ recon.py         # site recon: sitemap/routes/path probing + noindex flags
 ├─ browser/         # Camoufox service (port 9377) + client
 ├─ mcp_server.py    # MCP stdio server
 ├─ cli.py           # webtools command line
@@ -139,6 +145,9 @@ MIT
 - **分层抓取**：API 直连 → curl_cffi（3 种 TLS 指纹轮换）→ **Camoufox 真浏览器**（过 Cloudflare）
   → Firecrawl 中转（仅最后兜底）
 - **模组站内搜索**：Nexus（走浏览器过 CF）/ mod.io / GitHub，域名级过滤，不走中转
+- **站点侦察**：找官网没有公开列出的页面——sitemap 递归 + 从 RSC/Next 载荷抽路由 +
+  路径枚举 + raw HTML head 解析，标出 `noindex` 页面（例如对所有搜索引擎不可见的
+  活动页 / credits 页）
 - **额度账本**：记录每月用量，tavily 耗尽自动切 firecrawl，每月 1 日自动重置
 - **渠道健康**：瞬时失败不判死，3 次才隔离，冷却指数退避
 - **代理感知**：自动识别系统代理（含 Watt Toolkit 这类 MITM 代理），加速域名代理优先、
@@ -187,6 +196,7 @@ python -m camoufox fetch
 | `web_search(query, limit?, all?, reddit?, sites?)` | 多源搜索（`sites` 支持模组站内搜索） |
 | `web_research(query, top?, limit?, reddit?)` | 搜索 + 抓取前 N 页，返回摘要 |
 | `web_fetch(url, browser?)` | 分层抓取页面正文 |
+| `web_recon(url, relay?, max?, paths?)` | 站点侦察：找官网没列的 / `noindex` 页面（活动、credits、邀请） |
 | `channel_status()` | 渠道健康台账 |
 | `quota_status()` | 月度额度账本 |
 
@@ -197,6 +207,7 @@ webtools search "查询词" --limit 5
 webtools search "skyui" --sites nexus:skyrimspecialedition
 webtools research "问题" --top 4
 webtools fetch "<url>" [--browser] [--no-cache]
+webtools recon agentrun.ai --max 40          # 找没公开列出的 / noindex 页面
 webtools visit "<url>" [--act click --text "登录"]
 webtools status
 webtools doctor --json
@@ -221,6 +232,7 @@ src/webtools/
 ├─ search.py        # 多源搜索 + 额度账本 + 模组站内搜索
 ├─ fetch.py         # 分层抓取（tier 0..3）
 ├─ research.py      # 健康台账 + 搜抓一体
+├─ recon.py         # 站点侦察：sitemap/路由/路径枚举 + noindex 标记
 ├─ browser/         # Camoufox 服务（9377）+ 客户端
 ├─ mcp_server.py    # MCP stdio 服务器
 ├─ cli.py           # webtools 命令行

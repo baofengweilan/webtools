@@ -37,7 +37,7 @@
      | Nexus Mods | https://www.nexusmods.com/users/myaccount?tab=api | 免费个人 API key（模组页 1 秒 vs 15 秒） |
    - 拿到 key 后存为 `~/.webtools/keys/<name>.key`（一行纯文本），或设环境变量
      `TAVILY_API_KEY` / `FIRECRAWL_API_KEY` / `NEXUS_API_KEY`
-   - 工具如何验证（客户端里应出现 web_search / web_research / web_fetch / quota_status / channel_status）
+   - 工具如何验证（客户端里应出现 web_search / web_research / web_fetch / web_recon / quota_status / channel_status）
 
 ## 排错
 
@@ -50,6 +50,7 @@
 
 - 搜索：`webtools search "查询词" --limit 5`
 - 抓取：`webtools fetch "<url>"`
+- 站点侦察：`webtools recon "<域名>"`（找没公开列出的 / noindex 活动页）
 - 快照+交互：`webtools visit "<url>" [--act click --text "登录"]`
 - 状态：`webtools status`（额度账本 + 渠道健康）
 - MCP 客户端：直接调用工具，无需命令行

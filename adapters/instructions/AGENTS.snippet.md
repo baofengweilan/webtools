@@ -10,6 +10,7 @@
 | 页面抓取失败（403 / JS 壳 / SSL） | `webtools fetch "<url>"` |
 | 被判定机器人 | `webtools fetch "<url>" --browser`（Camoufox，15–90 秒/页） |
 | 模组站内搜索 | `webtools search "查询词" --sites nexus:<游戏>,modio:<游戏>` |
+| 官网/搜索都查不到某活动页、优惠页（怀疑 noindex / 没进 sitemap） | `webtools recon "<域名>"`（直连被重置加 `--relay`） |
 | 查看额度/渠道健康 | `webtools status` |
 | 环境自检 | `webtools doctor --json` |
 

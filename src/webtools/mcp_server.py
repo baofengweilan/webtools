@@ -4,6 +4,7 @@ Tools:
   web_search    {query, limit?, all?, reddit?, sites?}  health-aware search
   web_research  {query, top?, limit?, reddit?}          search + fetch digest
   web_fetch     {url, browser?}                          tiered page fetch
+  web_recon     {url, relay?, max?, paths?}              unlisted / noindex pages
   quota_status  {}                                       monthly keyed quota ledger
   channel_status {}                                      provider health ledger
 
@@ -30,10 +31,11 @@ except Exception:
     pass
 
 from . import fetch as fetch_mod
+from . import recon as recon_mod
 from . import research as research_mod
 from . import search as search_mod
 
-WATCHED = (fetch_mod, research_mod, search_mod)
+WATCHED = (fetch_mod, recon_mod, research_mod, search_mod)
 _mtimes = {m.__name__: None for m in WATCHED}
 
 
@@ -101,6 +103,22 @@ TOOLS = [
         },
     },
     {
+        "name": "web_recon",
+        "description": ("站点侦察：robots/sitemap 递归 + 首页/RSC 路由抽取 + 路径枚举"
+                        "（状态码）+ raw HTML head 解析，专门找官网没在导航或 sitemap 里"
+                        "列出的页面（活动页、credits/promo/invite 页），并标记 noindex。"
+                        "直连被重置时用 relay=true 走 Firecrawl（每页 1 额度，上限 20）。"),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "url": {"type": "string"},
+                "relay": {"type": "boolean"},
+                "max": {"type": "integer"},
+                "paths": {"type": "string"},
+            },
+        },
+    },
+    {
         "name": "channel_status",
         "description": "查看各搜索渠道健康状态与冷却时间。",
         "inputSchema": {"type": "object", "properties": {}},
@@ -149,6 +167,19 @@ def _tool_web_fetch(args):
     return page
 
 
+def _tool_web_recon(args):
+    url = str(args.get("url") or "").strip()
+    if not url:
+        raise ValueError("url required")
+    extra = [p.strip() for p in str(args.get("paths") or "").split(",")
+             if p.strip()]
+    return recon_mod.recon(
+        url,
+        relay=bool(args.get("relay")),
+        max_probes=int(args.get("max") or 60),
+        extra_paths=extra)
+
+
 def _tool_channel_status(args):
     try:
         state = json.loads(research_mod.STATE_PATH.read_text(encoding="utf-8"))
@@ -172,6 +203,7 @@ HANDLERS = {
     "web_search": _tool_web_search,
     "web_research": _tool_web_research,
     "web_fetch": _tool_web_fetch,
+    "web_recon": _tool_web_recon,
     "channel_status": _tool_channel_status,
     "quota_status": _tool_quota_status,
 }
@@ -198,7 +230,7 @@ def _handle(req):
             "protocolVersion": req.get("params", {}).get(
                 "protocolVersion", "2024-11-05"),
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "webtools", "version": "0.1.0"},
+            "serverInfo": {"name": "webtools", "version": "0.2.0"},
         })
     if method == "ping":
         return _respond(msg_id, {})

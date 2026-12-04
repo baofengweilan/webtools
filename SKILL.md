@@ -18,6 +18,7 @@ description: 免费额度的多源网页搜索与分层抓取（curl_cffi → Ca
   - `web_search(query, limit?, all?, reddit?, sites?)`
   - `web_research(query, top?, limit?, reddit?)`
   - `web_fetch(url, browser?)`
+  - `web_recon(url, relay?, max?, paths?)` —— 站点侦察，找没公开列出的 / noindex 页面
   - `quota_status()` / `channel_status()`
 
 ## 方式 B：命令行
@@ -27,6 +28,7 @@ webtools search "查询词" --limit 5
 webtools search "skyui" --sites nexus:skyrimspecialedition
 webtools research "问题" --top 4
 webtools fetch "<url>" [--browser] [--no-cache]
+webtools recon agentrun.ai --max 40          # 找没公开列出的 / noindex 页面
 webtools visit "<url>" [--act click --text "登录"]
 webtools status
 webtools doctor --json
