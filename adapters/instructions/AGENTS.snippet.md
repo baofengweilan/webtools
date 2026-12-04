@@ -1,4 +1,4 @@
-# 可选：把以下片段追加到你的全局 AGENTS.md / CLAUDE.md
+# 把以下片段追加到你的全局 AGENTS.md / CLAUDE.md
 
 ## 网页访问（官方工具优先）
 
