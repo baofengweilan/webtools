@@ -6,5 +6,5 @@
 "某活动页 / 优惠页是否存在"时，**加载 `webtools` 技能**（`skills/webtools/SKILL.md`），
 按其中的降级表、额度规则和故障处置执行。
 
-> 技能安装：把本仓库 `skills/webtools/` 复制到客户端的 skills 目录（如
-> `~/.agents/skills/webtools/`），或在支持 plugin 的客户端里直接安装本插件。
+> 技能安装：`webtools skill install`（或 `python install.py --auto --with-skill`），
+> 会复制到 `~/.agents/skills/webtools/`（有 `~/.claude` 时也装一份）。

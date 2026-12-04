@@ -59,6 +59,20 @@ def _cmd_recon(args):
     return 0
 
 
+def _cmd_skill(args):
+    from .skill import install, source_path, uninstall
+    if args.action == "path":
+        print(source_path())
+        return 0
+    if args.action == "uninstall":
+        for path in uninstall(args.dir):
+            print(f"[skill] removed {path}")
+        return 0
+    for path in install(args.dir):
+        print(f"[skill] installed -> {path}")
+    return 0
+
+
 def _cmd_status(args):
     from .search import quota_state
     from .research import _load_state
@@ -156,6 +170,12 @@ def main(argv=None):
                    help="extra comma-separated paths, probed first")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=_cmd_recon)
+
+    p = sub.add_parser("skill", help="install the bundled agent skill")
+    p.add_argument("action", choices=["install", "uninstall", "path"])
+    p.add_argument("--dir", default=None,
+                   help="target dir (default: user skill dirs)")
+    p.set_defaults(func=_cmd_skill)
 
     p = sub.add_parser("status", help="quota ledger + channel health")
     p.set_defaults(func=_cmd_status)

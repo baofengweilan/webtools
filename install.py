@@ -19,46 +19,35 @@ Usage:
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HOME = Path.home()
-SKILL_SOURCE = Path(__file__).resolve().parent / "skills" / "webtools" / "SKILL.md"
-
-
-def skill_targets() -> list:
-    """User-level skill dirs. ~/.agents is used by ZCode and similar;
-    ~/.claude only when Claude Code is present."""
-    targets = [HOME / ".agents" / "skills" / "webtools"]
-    if (HOME / ".claude").exists():
-        targets.append(HOME / ".claude" / "skills" / "webtools")
-    return targets
 
 
 def install_skill() -> int:
-    if not SKILL_SOURCE.exists():
-        print(f"[skill] source missing: {SKILL_SOURCE}")
+    """Install the bundled skill through the package API (works from a wheel too)."""
+    try:
+        from webtools.skill import install, source_path
+        print(f"[skill] source: {source_path()}")
+        for path in install():
+            print(f"[skill] installed -> {path}")
+        return 0
+    except Exception as exc:
+        print(f"[skill] install failed: {exc}")
         return 1
-    for target in skill_targets():
-        target.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SKILL_SOURCE, target / "SKILL.md")
-        print(f"[skill] installed -> {target / 'SKILL.md'}")
-    return 0
 
 
 def uninstall_skill() -> int:
-    for target in skill_targets():
-        path = target / "SKILL.md"
-        if path.exists():
-            path.unlink()
+    try:
+        from webtools.skill import uninstall
+        for path in uninstall():
             print(f"[skill] removed {path}")
-            try:
-                target.rmdir()
-            except OSError:
-                pass
-    return 0
+        return 0
+    except Exception as exc:
+        print(f"[skill] uninstall failed: {exc}")
+        return 1
 
 
 def _appdata() -> Path:

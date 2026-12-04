@@ -27,4 +27,4 @@ webtools-mcp = "webtools.mcp_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-webtools = ["py.typed"]
+webtools = ["py.typed", "skills/webtools/SKILL.md"]

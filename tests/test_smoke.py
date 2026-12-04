@@ -63,11 +63,17 @@ def test_recon_helpers():
 def test_skill_packaging():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    skill = root / "skills" / "webtools" / "SKILL.md"
-    assert skill.exists()
-    text = skill.read_text(encoding="utf-8")
+    top = root / "skills" / "webtools" / "SKILL.md"
+    pkg = root / "src" / "webtools" / "skills" / "webtools" / "SKILL.md"
+    assert top.exists() and pkg.exists()
+    text = pkg.read_text(encoding="utf-8")
     assert text.startswith("---") and "name: webtools" in text
     assert "webtools recon" in text
+    # the plugin copy and the wheel copy must never drift
+    assert top.read_text(encoding="utf-8") == text
+
+    from webtools.skill import source_path
+    assert source_path().exists()
 
 
 def test_recon_offline(monkeypatch):

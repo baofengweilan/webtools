@@ -92,6 +92,7 @@ webtools search "skyui" --sites nexus:skyrimspecialedition
 webtools research "question" --top 4
 webtools fetch "<url>" [--browser] [--no-cache]
 webtools recon agentrun.ai --max 40          # find unlisted / noindex pages
+webtools skill install                        # copy the bundled skill into user skill dirs
 webtools visit "<url>" [--act click --text "Sign in"]
 webtools status
 webtools doctor --json
@@ -212,6 +213,7 @@ webtools search "skyui" --sites nexus:skyrimspecialedition
 webtools research "问题" --top 4
 webtools fetch "<url>" [--browser] [--no-cache]
 webtools recon agentrun.ai --max 40          # 找没公开列出的 / noindex 页面
+webtools skill install                        # 把内置技能复制到用户技能目录
 webtools visit "<url>" [--act click --text "登录"]
 webtools status
 webtools doctor --json
