@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """webtools installer / client adapter.
 
-Deterministic setup for AI-agent clients. The AI protocol in AGENTS.md tells an agent to run:
+Deterministic setup for AI-agent clients. The AI protocol in INSTALL.md tells an agent to run:
     python install.py --detect --json
     python install.py --client <name>        (repeat per detected client)
     python -m webtools doctor
