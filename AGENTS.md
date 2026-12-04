@@ -10,9 +10,10 @@
 
 2. **安装到每个检测到的客户端**
    ```bash
-   python install.py --client <name>     # 对 detected=true 且 installed=false 的逐个执行
+   python install.py --client <name> --with-skill   # 对 detected=true 且 installed=false 的逐个执行
    ```
-   脚本会写入该客户端正确格式的 MCP 配置（幂等，不会重复）。
+   脚本会写入该客户端正确格式的 MCP 配置（幂等，不会重复），并把
+   `skills/webtools/SKILL.md` 安装到用户技能目录。`--auto` 会一次性完成两者。
 
 3. **（可选）浏览器能力**
    仅当用户需要抓 Cloudflare/JS 页面时：

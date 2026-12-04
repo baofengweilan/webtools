@@ -27,6 +27,8 @@ One core, three shells: **MCP server** (recommended), **CLI**, and **skill docs*
 - **Site recon**: find pages a site does not advertise — sitemap recursion + route
   extraction from RSC/Next payloads + path probing + raw-head meta; flags `noindex`
   pages (e.g. campaign/credits pages invisible to every search index)
+- **Skill included**: `skills/webtools/SKILL.md` carries the decision table and
+  operational rules, so always-on agent docs only need a one-line pointer
 - **Quota ledger**: per-month usage tracking; tavily exhausted → auto-switch to firecrawl;
   resets on the 1st of each month
 - **Channel health**: transient failures don't kill a channel; quarantined after 3 strikes
@@ -46,7 +48,7 @@ Download this repo, hand the folder to your AI agent and say "install" —
 
 ```bash
 python install.py --detect --json     # detect local clients
-python install.py --auto              # write correct MCP config
+python install.py --auto              # write MCP config + install the skill
 python install.py --accounts          # remind the user about free API keys
 python -m webtools doctor --json      # verify
 ```
@@ -148,6 +150,8 @@ MIT
 - **站点侦察**：找官网没有公开列出的页面——sitemap 递归 + 从 RSC/Next 载荷抽路由 +
   路径枚举 + raw HTML head 解析，标出 `noindex` 页面（例如对所有搜索引擎不可见的
   活动页 / credits 页）
+- **自带技能**：`skills/webtools/SKILL.md` 承载决策表与操作规则，常驻 Agent 文档只需
+  一行指针
 - **额度账本**：记录每月用量，tavily 耗尽自动切 firecrawl，每月 1 日自动重置
 - **渠道健康**：瞬时失败不判死，3 次才隔离，冷却指数退避
 - **代理感知**：自动识别系统代理（含 Watt Toolkit 这类 MITM 代理），加速域名代理优先、
@@ -164,7 +168,7 @@ MIT
 
 ```bash
 python install.py --detect --json     # 探测本机客户端
-python install.py --auto              # 自动写入正确的 MCP 配置
+python install.py --auto              # 自动写入 MCP 配置 + 安装技能
 python install.py --accounts          # 提醒用户注册免费 API 账号
 python -m webtools doctor --json      # 验证
 ```

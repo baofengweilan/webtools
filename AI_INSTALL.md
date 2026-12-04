@@ -12,8 +12,9 @@
 
 2. 对每个 `"detected": true` 的客户端运行：
    ```bash
-   python install.py --client <名称>
+   python install.py --client <名称> --with-skill
    ```
+   （`--auto` 会写入所有检测到的客户端并安装技能到用户技能目录。）
 
 3. 如果脚本报 `unknown client` 或该客户端不在支持列表：
    - 读 `webtools.manifest.json` 了解入口与配置结构

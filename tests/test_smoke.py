@@ -60,6 +60,16 @@ def test_recon_helpers():
     assert not _soft_same(("t", 100, "h1"), ("t", 105, "h2"))
 
 
+def test_skill_packaging():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    skill = root / "skills" / "webtools" / "SKILL.md"
+    assert skill.exists()
+    text = skill.read_text(encoding="utf-8")
+    assert text.startswith("---") and "name: webtools" in text
+    assert "webtools recon" in text
+
+
 def test_recon_offline(monkeypatch):
     """No network: a fake site hides /credits behind noindex + no sitemap."""
     from webtools import recon as r

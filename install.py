@@ -13,17 +13,52 @@ README into keys/. MCP registration is idempotent (no duplicate entries).
 Usage:
   python install.py --detect [--json]
   python install.py --auto [--with-browser]
-  python install.py --client zcode|claude-desktop|cursor|claude-code
-  python install.py --uninstall [--client NAME]
+  python install.py --client zcode|claude-desktop|cursor|claude-code [--with-skill]
+  python install.py --uninstall [--client NAME] [--with-skill]
 """
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HOME = Path.home()
+SKILL_SOURCE = Path(__file__).resolve().parent / "skills" / "webtools" / "SKILL.md"
+
+
+def skill_targets() -> list:
+    """User-level skill dirs. ~/.agents is used by ZCode and similar;
+    ~/.claude only when Claude Code is present."""
+    targets = [HOME / ".agents" / "skills" / "webtools"]
+    if (HOME / ".claude").exists():
+        targets.append(HOME / ".claude" / "skills" / "webtools")
+    return targets
+
+
+def install_skill() -> int:
+    if not SKILL_SOURCE.exists():
+        print(f"[skill] source missing: {SKILL_SOURCE}")
+        return 1
+    for target in skill_targets():
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SKILL_SOURCE, target / "SKILL.md")
+        print(f"[skill] installed -> {target / 'SKILL.md'}")
+    return 0
+
+
+def uninstall_skill() -> int:
+    for target in skill_targets():
+        path = target / "SKILL.md"
+        if path.exists():
+            path.unlink()
+            print(f"[skill] removed {path}")
+            try:
+                target.rmdir()
+            except OSError:
+                pass
+    return 0
 
 
 def _appdata() -> Path:
@@ -222,6 +257,8 @@ def main() -> int:
     ap.add_argument("--client", default=None)
     ap.add_argument("--uninstall", action="store_true")
     ap.add_argument("--with-browser", action="store_true")
+    ap.add_argument("--with-skill", action="store_true",
+                    help="also copy skills/webtools/SKILL.md into user skill dirs")
     ap.add_argument("--accounts", action="store_true",
                     help="show free API account checklist and exit")
     args = ap.parse_args()
@@ -247,7 +284,13 @@ def main() -> int:
 
     if args.client:
         target = args.client
-        return (uninstall_client if args.uninstall else install_client)(target)
+        rc = (uninstall_client if args.uninstall else install_client)(target)
+        if args.with_skill:
+            rc |= (uninstall_skill() if args.uninstall else install_skill())
+        return rc
+
+    if args.uninstall and args.with_skill:
+        return uninstall_skill()
 
     if args.auto:
         info = detect()
@@ -263,8 +306,11 @@ def main() -> int:
                 rc |= install_client(name)
         if args.with_browser:
             maybe_install_browser()
+        # a full install includes the skill: agent docs only point at it
+        rc |= install_skill()
         print("\nnext: restart your client, then check MCP tools "
-              "(web_search / web_research / web_fetch / quota_status / channel_status)")
+              "(web_search / web_research / web_fetch / web_recon / quota_status / "
+              "channel_status)")
         print_accounts()
         return rc
 
